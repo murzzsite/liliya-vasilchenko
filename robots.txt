@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /paket/
+Sitemap: https://biolily.ru/sitemap.xml
