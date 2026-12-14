@@ -1,0 +1,32 @@
+{
+  "site": "https://biolily.ru",
+  "updated": "2026-12-14",
+  "awaiting": [
+    {
+      "slug": "kak-nayti-probely-po-biologii",
+      "path": "articles/kak-nayti-probely-po-biologii.md",
+      "title": "Как найти пробелы по биологии у школьника и с чего начать их закрывать",
+      "description": "Как понять, какие темы по биологии не усвоены: признаки, простые вопросы для проверки дома и порядок, в котором стоит закрывать пробелы.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://biolily.ru/blog/preview/b8d83ee0a550/kak-nayti-probely-po-biologii/"
+    },
+    {
+      "slug": "kak-vybrat-repetitora-po-biologii-i-himii-onlayn",
+      "path": "articles/kak-vybrat-repetitora-po-biologii-i-himii-onlayn.md",
+      "title": "Как выбрать репетитора по биологии и химии онлайн: вопросы перед первым занятием",
+      "description": "Что спросить у репетитора по биологии и химии до начала занятий онлайн, на что смотреть на первой встрече и какие обещания должны насторожить.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://biolily.ru/blog/preview/7f6cae6512c7/kak-vybrat-repetitora-po-biologii-i-himii-onlayn/"
+    },
+    {
+      "slug": "podgotovka-k-oge-po-biologii-s-chego-nachat",
+      "path": "articles/podgotovka-k-oge-po-biologii-s-chego-nachat.md",
+      "title": "Подготовка к ОГЭ по биологии: с чего начать и как не утонуть в темах",
+      "description": "С чего начать подготовку к ОГЭ по биологии: как проверить уровень, в каком порядке повторять темы, как решать задания и что делать родителям.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://biolily.ru/blog/preview/70f7ed7a006c/podgotovka-k-oge-po-biologii-s-chego-nachat/"
+    }
+  ],
+  "scheduled": [],
+  "published": []
+}
