@@ -1,0 +1,39 @@
+{
+  "siteName": "Лилия Васильченко",
+  "siteUrl": "https://biolily.ru",
+  "lang": "ru",
+  "repo": "murzzsite/liliya-vasilchenko",
+  "ref": "QXNKA9ZSP5",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Статьи о биологии, химии и подготовке к ОГЭ и ЕГЭ для родителей школьников",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Лилия Васильченко",
+    "jobTitle": "репетитор по биологии и химии",
+    "type": "Person"
+  },
+  "ctaTitle": "Обсудим задачу ученика",
+  "ctaText": "Напишите класс, предмет и что беспокоит. Отвечу и предложу первый шаг, например бесплатную встречу на 60 минут.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#form",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/"
+  ],
+  "indexNowKey": "d360481b837925a319b8366549921f4b",
+  "previewSecret": "a6c1821f62cfebb2",
+  "theme": {
+    "accent": "var(--leaf-d)",
+    "accent-soft": "var(--leaf-s)",
+    "bg": "var(--bg)",
+    "surface": "var(--paper)",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--mute)",
+    "line": "var(--line)"
+  }
+}
