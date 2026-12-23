@@ -1,13 +1,8 @@
 {
   "site": "https://biolily.ru",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "kak-vybrat-repetitora-po-biologii-i-himii-onlayn",
-      "title": "Как выбрать репетитора по биологии и химии онлайн: вопросы перед первым занятием",
-      "date": "2026-12-23"
-    },
     {
       "slug": "podgotovka-k-oge-po-biologii-s-chego-nachat",
       "title": "Подготовка к ОГЭ по биологии: с чего начать и как не утонуть в темах",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "kak-vybrat-repetitora-po-biologii-i-himii-onlayn",
+      "title": "Как выбрать репетитора по биологии и химии онлайн: вопросы перед первым занятием",
+      "url": "https://biolily.ru/blog/kak-vybrat-repetitora-po-biologii-i-himii-onlayn/",
+      "date": "2026-12-23"
+    },
     {
       "slug": "kak-nayti-probely-po-biologii",
       "title": "Как найти пробелы по биологии у школьника и с чего начать их закрывать",
