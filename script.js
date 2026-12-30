@@ -1,4 +1,26 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/QXNKA9ZSP5';
+
+// Add the label of the published link, never raw visitor parameters.
+function withChecklistSource(lead) {
+  if (typeof URLSearchParams !== 'function') return lead;
+  const params = new URLSearchParams(location.search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  if (one('utm_campaign') !== 'start27') return lead;
+  const labels = new Map([
+    ["max_1/channel", "MAX · Репетиторы · Ищу репетитора · мамы ЕГЭ · ОГЭ"],
+    ["max_2/channel", "MAX · Мам, нам задали · Родители школьников"],
+    ["max_3/channel", "MAX · Про олимпиады: родителям школьников"],
+    ["max_4/channel", "MAX · анечка о биологии"],
+    ["qr/offline", "QR-код"],
+    ["vk/post", "ВКонтакте"],
+    ["partner/referral", "Партнёр"],
+    ["maps/profile", "Карты"],
+    ["message/reply", "Личное сообщение"],
+    ["checklist/referral", "Памятка без метки площадки"]
+  ]);
+  const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+  return channel ? { ...lead, 'Метка источника': channel } : lead;
+}
 const TG_LINK = 'https://t.me/biology_lv'; // резерв: заявка в Telegram, если форма недоступна
 (() => {
   const root = document.documentElement;
@@ -236,7 +258,7 @@ const TG_LINK = 'https://t.me/biology_lv'; // резерв: заявка в Tele
     btn.disabled = true; btn.textContent = 'Отправляю...';
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
+      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)), signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       msg.textContent = 'Заявка отправлена. Скоро свяжусь.'; form.reset();
     } catch (err) {
