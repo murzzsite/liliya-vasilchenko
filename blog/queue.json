@@ -1,15 +1,15 @@
 {
   "site": "https://biolily.ru",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "awaiting": [],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "podgotovka-k-oge-po-biologii-s-chego-nachat",
       "title": "Подготовка к ОГЭ по биологии: с чего начать и как не утонуть в темах",
+      "url": "https://biolily.ru/blog/podgotovka-k-oge-po-biologii-s-chego-nachat/",
       "date": "2026-12-30"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "kak-vybrat-repetitora-po-biologii-i-himii-onlayn",
       "title": "Как выбрать репетитора по биологии и химии онлайн: вопросы перед первым занятием",
