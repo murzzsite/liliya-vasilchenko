@@ -355,6 +355,8 @@ const TG_LINK = 'https://t.me/biology_lv'; // резерв: заявка в Tele
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)), signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
+      const receipt = await r.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
       msg.textContent = 'Заявка отправлена. Скоро свяжусь.'; form.reset();
     } catch (err) {
       showContactDraft(msg, chatDraft, TG_LINK);
