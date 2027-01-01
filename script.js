@@ -242,8 +242,83 @@ const TG_LINK = 'https://t.me/biology_lv'; // резерв: заявка в Tele
 
   // ===== form =====
   const form = $('#leadForm');
+  // Keep the draft in the page. Only the visitor can copy it into a chat.
+  function clearContactDraft() {
+    const draft = form.querySelector('[data-contact-draft]');
+    if (draft) {
+      draft.remove();
+      form.querySelector('[role="status"]').textContent = '';
+    }
+  }
+
+  function showContactDraft(feedback, text, destination) {
+    clearContactDraft();
+    feedback.textContent = 'Не удалось подтвердить отправку. Данные остались в форме. Можно написать в Telegram.';
+    const add = (tag, content, parent) => {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      parent.append(node);
+      return node;
+    };
+    const panel = document.createElement('div');
+    panel.dataset.contactDraft = '';
+    panel.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;max-width:100%;font-size:16px;line-height:1.45;overflow-wrap:anywhere';
+    const caption = add('label', 'Сообщение для Лилии', panel);
+    caption.htmlFor = 'contactDraftText';
+    const editor = add('textarea', '', panel);
+    editor.id = caption.htmlFor;
+    editor.rows = 5;
+    editor.autocomplete = 'off';
+    editor.style.cssText = 'display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;resize:vertical;font:inherit;line-height:1.45;min-height:8em;text-transform:none';
+    editor.value = text;
+    const actions = add('div', '', panel);
+    actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center';
+    const copy = add('button', 'Скопировать текст', actions);
+    copy.type = 'button';
+    copy.style.cssText = 'font:inherit;font-weight:600;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;min-height:44px;min-width:0;max-width:100%;padding:8px 14px;cursor:pointer;white-space:normal';
+    const chat = (address, title) => {
+      const link = add('a', title, actions);
+      link.href = address;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:normal';
+    };
+    chat(destination, 'Открыть Telegram');
+    const hint = add('span', '', panel);
+    hint.setAttribute('role', 'status');
+    const beforeCopy = 'Проверьте текст, скопируйте его и вставьте в чат. Сообщение отправляете вы.';
+    hint.textContent = beforeCopy;
+    editor.addEventListener('input', () => { hint.textContent = beforeCopy; });
+    copy.addEventListener('click', async () => {
+      const current = editor.value.trim();
+      if (!current) {
+        hint.textContent = 'Введите сообщение для копирования.';
+        editor.focus();
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(current);
+        if (editor.value.trim() === current) hint.textContent = 'Текст скопирован. Откройте Telegram и вставьте его в чат.';
+      } catch {
+        editor.focus();
+        editor.select();
+        hint.textContent = 'Текст выделен. Выберите «Копировать» и вставьте его в чат.';
+      }
+    });
+    feedback.after(panel);
+  }
+
+  if (form) {
+    form.addEventListener('reset', clearContactDraft);
+    form.addEventListener('input', e => {
+      if (!e.target.closest('[data-contact-draft]')) clearContactDraft();
+    });
+  }
+
+
   form && form.addEventListener('submit', async e => {
     e.preventDefault();
+    clearContactDraft();
     {
       const fields = e.currentTarget.elements;
       if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
@@ -271,11 +346,10 @@ const TG_LINK = 'https://t.me/biology_lv'; // резерв: заявка в Tele
     msg.textContent = '';
     if (!payload.name.trim() || !payload.contact.trim()) { msg.textContent = 'Укажите имя и телефон или мессенджер.'; return; }
     if (!form.consent.checked) { msg.textContent = 'Отметьте согласие на обработку персональных данных.'; return; }
+    const chatDraft = ['Здравствуйте! Хочу уточнить условия занятий.', payload.grade + ', ' + payload.subject + '.'].concat(payload.comment).filter(Boolean).join('\n');
     payload.phone = payload.contact;
     payload.comment = 'Класс: ' + payload.grade + '. Предмет: ' + payload.subject + (payload.comment ? '. Запрос: ' + payload.comment : '');
     delete payload.consent;
-    const tgText = 'Заявка с сайта. Имя: ' + payload.name + '. Контакт: ' + payload.contact + '. ' + payload.comment;
-    const tgLink = TG_LINK + '?text=' + encodeURIComponent(tgText);
     btn.disabled = true; btn.textContent = 'Отправляю...';
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
     try {
@@ -283,11 +357,7 @@ const TG_LINK = 'https://t.me/biology_lv'; // резерв: заявка в Tele
       if (!r.ok) throw new Error('HTTP ' + r.status);
       msg.textContent = 'Заявка отправлена. Скоро свяжусь.'; form.reset();
     } catch (err) {
-      console.error(err);
-      msg.textContent = 'Не удалось подтвердить отправку. В Telegram откроется готовый текст. Проверьте его и нажмите «Отправить».';
-      const a = document.createElement('a'); a.href = tgLink; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Открыть текст в Telegram';
-      a.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
-      msg.append(a);
+      showContactDraft(msg, chatDraft, TG_LINK);
     } finally {
       clearTimeout(timer); btn.disabled = false; btn.textContent = orig;
     }
