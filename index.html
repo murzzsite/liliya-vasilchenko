@@ -41,6 +41,36 @@ form .story-inquiry button {
 }
 form .story-inquiry button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
 </style>
+<style>
+#rastvor{--accent:#175734;--tint:#e0efda;--mark:#b62560;--face:var(--font-display);scroll-margin-top:94px;padding:clamp(36px,6vw,84px) 0;color:var(--ink);border-block:1px solid var(--line);background:#FBFCF8}
+#rastvor [hidden]{display:none!important}
+#rastvor .tq-grid{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);gap:clamp(32px,6vw,92px);align-items:start}
+#rastvor .tq-tag{display:flex;align-items:center;gap:12px;color:var(--accent);font-weight:650;font-size:15px;line-height:1.35}
+#rastvor .tq-tag:before{content:'';flex:0 0 29px;height:3px;background:var(--mark);transform:rotate(-5deg)}
+#rastvor h2{margin:18px 0 16px;font-family:var(--face);line-height:1.07;font-size:clamp(29px,3.8vw,48px);text-wrap:balance;letter-spacing:-.034em}
+#rastvor p{font-size:clamp(16px,1.3vw,18px);line-height:1.5;margin:0;max-width:49ch}
+#rastvor .tq-work{border-top:3px solid var(--accent);padding:20px 0 0;min-width:0}
+#rastvor .tq-pos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:650;font-size:14px;color:var(--accent)}
+#rastvor .tq-track{width:84px;display:flex;gap:4px}
+#rastvor .tq-track i{height:5px;width:18px;background:var(--line);border-radius:1px}
+#rastvor .tq-track i.on{background:var(--mark)}
+#rastvor h3{margin:15px 0 19px;font:700 clamp(19px,1.8vw,24px)/1.32 var(--face);letter-spacing:-.016em;text-wrap:pretty;scroll-margin-top:130px}
+#rastvor .tq-opts{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#rastvor button{font:inherit;font-weight:500;line-height:1.37;font-size:16px;border:1px solid var(--line);box-sizing:border-box;cursor:pointer;border-radius:12px;min-height:50px;padding:12px 15px;color:inherit;background:#fff;display:flex;align-items:baseline;gap:11px;text-align:left;overflow-wrap:anywhere;transition:background .16s}
+#rastvor button b{font:700 14px/1.3 var(--face);color:var(--accent)}
+#rastvor button:not(:disabled):hover,#rastvor button.tq-right{background:var(--tint);border-color:var(--accent)}
+#rastvor button:disabled{opacity:1;color:inherit;cursor:default;-webkit-text-fill-color:currentColor}
+#rastvor button.tq-error{border-style:dashed;border-color:#913629;background:#fff3ec}
+#rastvor :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#rastvor .tq-feedback{margin-top:18px;border-left:3px solid var(--mark);padding-left:16px;scroll-margin-top:132px}
+#rastvor .tq-feedback:focus,#rastvor h3:focus{outline:none}
+#rastvor .tq-feedback strong{display:block;color:var(--accent);margin-bottom:5px;line-height:1.35}
+#rastvor button.tq-next{margin-top:20px;background:var(--accent);border-color:var(--accent);color:white;padding:13px 22px;align-items:center;justify-content:center;text-align:center;font-weight:650}
+#rastvor button.tq-next:hover{background:var(--ink);color:#fff}
+#rastvor .tq-link{display:inline-block;margin-top:18px;font-size:16px;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;font-weight:650;line-height:1.5}
+@media(max-width:820px){#rastvor .tq-grid{grid-template-columns:1fr;gap:25px}#rastvor .tq-work{padding-top:15px}}
+@media(max-width:500px){#rastvor .tq-opts{grid-template-columns:1fr}#rastvor button{padding:10px 12px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -320,6 +350,129 @@ form .story-inquiry button:focus-visible { outline:2px solid currentColor; outli
     </div>
   </div>
 </section>
+
+<section id="rastvor" hidden aria-labelledby="rastvor-title">
+  <div class="wrap tq-grid">
+    <div>
+      <span class="tq-tag">Практикум по химии</span>
+      <h2 id="rastvor-title">Куда делись 12 граммов соли?</h2>
+      <p>В 108 г воды растворили 12 г соли. Дальше в стакан доливают воду, отливают часть раствора и дают воде испариться. Сможете уследить за солью?</p>
+    </div>
+    <div class="tq-work">
+      <div class="tq-pos"><span class="tq-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tq-step"></span></div>
+      <h3 id="rastvor-question" tabindex="-1"></h3>
+      <div class="tq-opts" role="group" aria-labelledby="rastvor-question"></div>
+      <div class="tq-feedback" tabindex="-1" hidden><strong></strong><p></p></div>
+      <button class="tq-next" type="button" hidden></button>
+      <a class="tq-link" href="#form">Обсудить задачу на бесплатной встрече</a>
+    </div>
+  </div>
+</section>
+<script data-practice="rastvor">
+(() => {
+  const box = document.getElementById('rastvor');
+  const tasks = [
+  [
+    "Масса раствора",
+    "Какую долю от массы раствора составляет соль?",
+    [
+      "11,1 %",
+      "10 %",
+      "12 %"
+    ],
+    1,
+    "Масса раствора равна 108 + 12 = 120 г. Соль составляет 12 из 120 г, то есть 10 %. При делении на 108 г мы сравнили бы соль только с водой."
+  ],
+  [
+    "Добавили воду",
+    "В стакан долили 80 г воды. Сколько теперь процентов соли в растворе?",
+    [
+      "6 %",
+      "10 %",
+      "15 %"
+    ],
+    0,
+    "Соли по-прежнему 12 г. Масса всего раствора выросла до 120 + 80 = 200 г. Получаем 12 ÷ 200 × 100 % = 6 %."
+  ],
+  [
+    "Отлили часть",
+    "Раствор перемешали и отлили ровно 50 г из 200 г. Сколько соли осталось в стакане?",
+    [
+      "12 г",
+      "3 г",
+      "9 г"
+    ],
+    2,
+    "Отлили четверть однородного раствора. Вместе с ней ушла четверть соли — 3 г. Осталось 12 − 3 = 9 г соли в 150 г раствора. Содержание соли всё ещё 6 %."
+  ],
+  [
+    "Испарилась вода",
+    "Из оставшихся 150 г раствора испарилось 30 г воды. Вся соль осталась в растворе. Какова её массовая доля?",
+    [
+      "6 %",
+      "7,5 %",
+      "10 %"
+    ],
+    1,
+    "Осталось 120 г раствора и 9 г соли. Делим 9 на 120 и умножаем на 100 %. Получаем 7,5 %. В стакане снова 120 г раствора, как в начале, но часть соли уже отлили."
+  ]
+];
+  const one = selector => box.querySelector(selector);
+  const title = one('h3'), opts = one('.tq-opts'), feedback = one('.tq-feedback'), next = one('.tq-next');
+  const marks = [...box.querySelectorAll('.tq-track i')];
+  let at = 0, right = 0, answered = false;
+  function show(move) {
+    answered = false;
+    feedback.hidden = next.hidden = true;
+    opts.textContent = '';
+    opts.hidden = false;
+    marks.forEach((m, j) => m.classList.toggle('on', j <= at));
+    const [label, question, answers, key, why] = tasks[at];
+    one('.tq-step').textContent = (at + 1) + ' из ' + tasks.length + ' · ' + label;
+    title.textContent = question;
+    answers.forEach((text, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const letter = document.createElement('b');
+      letter.textContent = 'АБВ'[i];
+      const body = document.createElement('span');
+      body.textContent = text;
+      button.append(letter, body);
+      button.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        if (i === key) right++;
+        [...opts.children].forEach((el, j) => {
+          el.disabled = true;
+          if (j === key) el.classList.add('tq-right');
+          else if (j === i) el.classList.add('tq-error');
+        });
+        one('.tq-feedback strong').textContent = i === key ? 'Верно! Вариант ' + 'АБВ'[key] : 'Ваш выбор — ' + 'АБВ'[i] + '. Верный ответ — ' + 'АБВ'[key];
+        one('.tq-feedback p').textContent = why;
+        next.textContent = at === tasks.length - 1 ? 'Посмотреть результат' : 'Следующий вопрос →';
+        feedback.hidden = next.hidden = false;
+        feedback.focus();
+      });
+      opts.append(button);
+    });
+    if (move) title.focus();
+  }
+  next.addEventListener('click', () => {
+    if (at === tasks.length) { at = right = 0; show(true); return; }
+    if (!answered) return;
+    if (++at < tasks.length) { show(true); return; }
+    one('.tq-step').textContent = 'Практикум завершён';
+    title.textContent = 'Верных ответов — ' + right + ' из ' + tasks.length;
+    opts.hidden = true;
+    one('.tq-feedback strong').textContent = right === tasks.length ? 'Теперь придумайте, как вернуть раствору исходные 10 %.' : 'При повторе отдельно выпишите массу соли и массу раствора.';
+    one('.tq-feedback p').textContent = 'Для встречи можно записать, на каком шаге возник вопрос. Например, почему при переливании раствора его концентрация не меняется.';
+    next.textContent = 'Пройти ещё раз';
+    title.focus();
+  });
+  show(false);
+  box.hidden = false;
+})();
+</script>
 
 <section class="sec faq" id="faq">
   <div class="wrap faq__grid">
